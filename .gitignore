@@ -1,0 +1,19 @@
+# Java 컴파일 결과
+/out/
+*.class
+
+# 프로젝트 최상위에서 실행할 때 생성되는 파일
+/id.txt
+/seat.txt
+
+# 로컬 환경 설정과 로그
+.env
+.env.*
+!.env.example
+*.log
+
+# 편집기와 운영체제 설정
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db

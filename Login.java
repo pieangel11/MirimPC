@@ -7,7 +7,7 @@ import java.util.Properties;
 import java.util.Scanner;
 import java.io.*;
 
-//LoginÅ¬·¡½º¿¡¼­ db¿¡°üÇØ ÇÊ¿äÇÑ ¸Ş¼­µåµéÀ» ¸ğ¾Æ³õÀº Å¬·¡½º
+//Loginí´ë˜ìŠ¤ì—ì„œ dbì—ê´€í•´ í•„ìš”í•œ ë©”ì„œë“œë“¤ì„ ëª¨ì•„ë†“ì€ í´ë˜ìŠ¤
 class LoginDB{
 	private Connection conn;
     private static final String USERNAME = "root";
@@ -19,31 +19,31 @@ class LoginDB{
     String sql = null;
     ResultSet rs = null;
     
-    public LoginDB() {// connection°´Ã¼¸¦ »ı¼ºÇØ¼­ µğºñ¿¡ ¿¬°áÇØÁÜ
+    public LoginDB() {// connectionê°ì²´ë¥¼ ìƒì„±í•´ì„œ ë””ë¹„ì— ì—°ê²°í•´ì¤Œ
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
  
             conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
-//          System.out.println("¿¬°á¼º°ø");
+//          System.out.println("ì—°ê²°ì„±ê³µ");
  
         } catch (ClassNotFoundException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            System.out.println("Å¬·¡½º ÀûÀç ½ÇÆĞ!!");
+            System.out.println("í´ë˜ìŠ¤ ì ì¬ ì‹¤íŒ¨!!");
         } catch (SQLException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            System.out.println("¿¬°á ½ÇÆĞ!!");
+            System.out.println("ì—°ê²° ì‹¤íŒ¨!!");
         }
     }
     
-    //db¿Í ¿¬µ¿ÇÏ¿© ·Î±×ÀÎÇÏ±â
+    //dbì™€ ì—°ë™í•˜ì—¬ ë¡œê·¸ì¸í•˜ê¸°
     public int letLogin() {
     	Login l1 = new Login();
     	
     	System.out.println("---------------------------------------------");
-    	System.out.println("<È¸¿ø-·Î±×ÀÎ>");
-    	System.out.println("*1.È®ÀÎ   2.Ãë¼Ò");
+    	System.out.println("<íšŒì›-ë¡œê·¸ì¸>");
+    	System.out.println("*1.í™•ì¸   2.ì·¨ì†Œ");
     	l1.setID();
     	l1.setPW();
     	String id = l1.getID();
@@ -55,14 +55,14 @@ class LoginDB{
             sql = "select * from java.member where ID='" + id + "';";
             rs = stmt.executeQuery(sql); 
  
-            if (rs.next() == false || (id.isEmpty()) == true) { // id°¡ Á¸Àçx
+            if (rs.next() == false || (id.isEmpty()) == true) { // idê°€ ì¡´ì¬x
                 result = 1;
             } else {
                 sql = "select * from java.member where ID='" + id + "';";
                 rs = stmt.executeQuery(sql);
-                while (rs.next() == true) {         // ´ÙÀ½°ªÀÇ
-                    if(rs.getString(3).equals(pw)) {  // pw¿Í °°ÀºÁö ºñ±³
-                		result = 0;                 // °°À¸¸é ·Î±×ÀÎ ¼º°ø
+                while (rs.next() == true) {         // ë‹¤ìŒê°’ì˜
+                    if(rs.getString(3).equals(pw)) {  // pwì™€ ê°™ì€ì§€ ë¹„êµ
+                		result = 0;                 // ê°™ìœ¼ë©´ ë¡œê·¸ì¸ ì„±ê³µ
                 		try {
                             BufferedWriter writer = new BufferedWriter(new FileWriter("id.txt"));
                             writer.write(id);
@@ -70,25 +70,25 @@ class LoginDB{
                         } catch(Exception ex) {
                         
                         }
-                    }else                 // ¾ÆÀÌµğ´Â°°°í pw°¡ ´Ù¸¥°æ¿ì
+                    }else                 // ì•„ì´ë””ëŠ”ê°™ê³  pwê°€ ë‹¤ë¥¸ê²½ìš°
                         result = 1;
                 }
             }
         } catch (Exception ee) {
-            System.out.println("¹®Á¦ÀÖÀ½");
+            System.out.println("ë¬¸ì œìˆìŒ");
             ee.printStackTrace();
         }
         return result;
     }
 }
 
-//LoginÅ¬·¡½º
+//Loginí´ë˜ìŠ¤
 public class Login{
 	private String ID;
 	private String PW;
 	Scanner scan = new Scanner(System.in);
 	
-	//»ı¼ºÀÚ ¸Ş¼­µå
+	//ìƒì„±ì ë©”ì„œë“œ
 	public Login(String iD, String pW) {
 		super();
 		ID = iD;
@@ -118,31 +118,31 @@ public class Login{
 		PW = scan.next();
 	}
 	
-	//¹øÈ£¼±ÅÃ
+	//ë²ˆí˜¸ì„ íƒ
 	public void choosenum() {
 		int choosenum;
 
-		System.out.print("\n¹øÈ£ : ");
+		System.out.print("\në²ˆí˜¸ : ");
 		choosenum = scan.nextInt();
 		
 		switch(choosenum) {
-	    case 1 : //ÁÂ¼®¼±ÅÃºÒ·¯¿À±â
-	    	System.out.println("\n·Î±×ÀÎ µÇ¾ú½À´Ï´Ù.");	
+	    case 1 : //ì¢Œì„ì„ íƒë¶ˆëŸ¬ì˜¤ê¸°
+	    	System.out.println("\në¡œê·¸ì¸ ë˜ì—ˆìŠµë‹ˆë‹¤.");	
 	    	Seat s1 = new Seat();
 	    	s1.callSeat();
 	    	break;
-	    case 2 : //Àü(Ã³À½)À¸·Î µ¹¾Æ°¡±â
+	    case 2 : //ì „(ì²˜ìŒ)ìœ¼ë¡œ ëŒì•„ê°€ê¸°
 	    	Pcroom p1 = new Pcroom();
 	    	p1.main(null);
 	    	break;
-	    default : //1,2¸¦ Á¦¿ÜÇÑ ¹øÈ£¸¦ ¼±ÅÃÇßÀ» ¶§ ½ÇÇà
-	    	System.out.println("´Ù½ÃÀÔ·ÂÇØÁÖ¼¼¿ä. \n"); 
+	    default : //1,2ë¥¼ ì œì™¸í•œ ë²ˆí˜¸ë¥¼ ì„ íƒí–ˆì„ ë•Œ ì‹¤í–‰
+	    	System.out.println("ë‹¤ì‹œì…ë ¥í•´ì£¼ì„¸ìš”. \n"); 
 	    	choosenum(); 
 	    	break;
 		}
 	}
 	
-	//LoginÀÇ ±â´ÉÀ» ´ãÀº Å¬·¡½º
+	//Loginì˜ ê¸°ëŠ¥ì„ ë‹´ì€ í´ë˜ìŠ¤
 	public void callLogin() {
 		LoginCheck lc = new LoginCheck();
 		
@@ -150,7 +150,7 @@ public class Login{
 	}
 }
 
-//LoginCheckÅ¬·¡½º
+//LoginCheckí´ë˜ìŠ¤
 class LoginCheck {
 	private LoginDB ldb = new LoginDB();
 	private Login l1 = new Login();
@@ -158,34 +158,34 @@ class LoginCheck {
 	
 	Scanner scan = new Scanner(System.in);
 	
-	//¹øÈ£¼±ÅÃ
+	//ë²ˆí˜¸ì„ íƒ
 	public void choosenum() {
 		int choosenum;
-		System.out.print("¹øÈ£ : ");
+		System.out.print("ë²ˆí˜¸ : ");
 		choosenum = scan.nextInt();
 		
 		switch(choosenum) {
-		case 1 : //checkpwid¸Ş¼­µå ºÒ·¯¿È
+		case 1 : //checkpwidë©”ì„œë“œ ë¶ˆëŸ¬ì˜´
 			checkpwid();
 			break;
-		case 2 : //Àü(Ã³À½)À¸·Î µ¹¾Æ°¡±â
+		case 2 : //ì „(ì²˜ìŒ)ìœ¼ë¡œ ëŒì•„ê°€ê¸°
 			Pcroom p1 = new Pcroom();
 		 	p1.main(null);
 		 	break;
-		default : //1,2ÀÌ ¾Æ´Ñ ´Ù¸¥ ¹øÈ£¸¦ ¼±ÅÃÇßÀ» ¶§ ½ÇÇà
-			System.out.println("´Ù½ÃÀÔ·ÂÇØÁÖ¼¼¿ä. \n"); 
+		default : //1,2ì´ ì•„ë‹Œ ë‹¤ë¥¸ ë²ˆí˜¸ë¥¼ ì„ íƒí–ˆì„ ë•Œ ì‹¤í–‰
+			System.out.println("ë‹¤ì‹œì…ë ¥í•´ì£¼ì„¸ìš”. \n"); 
 			choosenum(); 
 			break;
 		}
 	}
 	
-	//·Î±×ÀÎÀÌ Àß µÇ¾ú´ÂÁö ¾ÈµÇ¾ú´ÂÁö ¾Ë·ÁÁÖ´Â ¸Ş¼­µå
+	//ë¡œê·¸ì¸ì´ ì˜ ë˜ì—ˆëŠ”ì§€ ì•ˆë˜ì—ˆëŠ”ì§€ ì•Œë ¤ì£¼ëŠ” ë©”ì„œë“œ
 	public void checkpwid() {
 		this.num = ldb.letLogin();
 		if(num == 0) { 
 			l1.choosenum();		
 		}else if(num == 1){
-			System.out.println("ID ¶Ç´Â PW¸¦ È®ÀÎÇØÁÖ¼¼¿ä.");
+			System.out.println("ID ë˜ëŠ” PWë¥¼ í™•ì¸í•´ì£¼ì„¸ìš”.");
 			this.choosenum();
 			checkpwid();
 		}

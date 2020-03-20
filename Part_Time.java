@@ -1,15 +1,15 @@
 import java.util.Scanner;
 
-//½Ã°£Á¦
+//ì‹œê°„ì œ
 public class Part_Time {
 	Scanner scan = new Scanner(System.in);
 	private final int won1 = 1000, won2 = 2000, won3 = 3000, won5 = 5000, won10 = 10000;
 	private int time;	
 	
-	//»ı¼ºÀÚ ¸Ş¼­µå
+	//ìƒì„±ì ë©”ì„œë“œ
 	public Part_Time() {
 		System.out.println("---------------------------------------------");
-		System.out.println("<½Ã°£Á¦>");
+		System.out.println("<ì‹œê°„ì œ>");
 	}	
 	public Part_Time(int time) {
 		super();
@@ -39,11 +39,11 @@ public class Part_Time {
 		this.time = time;
 	}
 	
-	//¹øÈ£ ¼±ÅÃ
+	//ë²ˆí˜¸ ì„ íƒ
 	public int choosenum(int result) {
 		int choosenum;
 
-		System.out.print("¹øÈ£ÀÔ·Â : ");
+		System.out.print("ë²ˆí˜¸ì…ë ¥ : ");
 		choosenum = scan.nextInt();
 		
 		switch(choosenum) {
@@ -57,30 +57,30 @@ public class Part_Time {
 			result = getWon5(); break;
 		case 5:
 			result = getWon10(); break;
-		case 102: //Àü(ÁÂ¼®)À¸·Î µ¹¾Æ°¡±â
+		case 102: //ì „(ì¢Œì„)ìœ¼ë¡œ ëŒì•„ê°€ê¸°
 			Seat s1 = new Seat(); 
 			s1.seat();   
 			break;
-		default : //1,2,3,4,5,102¸¦ Á¦¿ÜÇÑ ´Ù¸¥ ¼ıÀÚ¸¦ ÀÔ·ÂÇÒ ¶§ ½ÇÇà
-			System.out.println("´Ù½ÃÀÔ·ÂÇØÁÖ¼¼¿ä."); 
+		default : //1,2,3,4,5,102ë¥¼ ì œì™¸í•œ ë‹¤ë¥¸ ìˆ«ìë¥¼ ì…ë ¥í•  ë•Œ ì‹¤í–‰
+			System.out.println("ë‹¤ì‹œì…ë ¥í•´ì£¼ì„¸ìš”."); 
 			choosenum(0); 
 			break;
 		}
 		return result;
 	}
 	
-	//½Ã°£Á¦ ¼±ÅÃÇÏ±â
+	//ì‹œê°„ì œ ì„ íƒí•˜ê¸°
 	public int ChooseParttime() {
 		int result = 0;
-		System.out.println("*102 : Ãë¼Ò");
-		System.out.println("1¹ø [ 01:00		 1000¿ø]");
-		System.out.println("2¹ø [ 02:10		 2000¿ø]");
-		System.out.println("3¹ø [ 03:20		 3000¿ø]");
-		System.out.println("4¹ø [ 06:00		 5000¿ø]");
-		System.out.println("5¹ø [ 12:00		10000¿ø] \n");
+		System.out.println("*102 : ì·¨ì†Œ");
+		System.out.println("1ë²ˆ [ 01:00		 1000ì›]");
+		System.out.println("2ë²ˆ [ 02:10		 2000ì›]");
+		System.out.println("3ë²ˆ [ 03:20		 3000ì›]");
+		System.out.println("4ë²ˆ [ 06:00		 5000ì›]");
+		System.out.println("5ë²ˆ [ 12:00		10000ì›] \n");
 		
-		result = choosenum(result); //choosenumÀÇ result°ªÀ» resultº¯¼ö¿¡ ³Ö¾î
+		result = choosenum(result); //choosenumì˜ resultê°’ì„ resultë³€ìˆ˜ì— ë„£ì–´
 			
-		return result; //¸®ÅÏÇÑ´Ù.
+		return result; //ë¦¬í„´í•œë‹¤.
 	}
 }

@@ -9,7 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-//NomemberÅ¬·¡½º¿¡¼­ db¿¡°üÇØ ÇÊ¿äÇÑ ¸Ş¼­µåµéÀ» ¸ğ¾Æ³õÀº Å¬·¡½º
+//Nomemberí´ë˜ìŠ¤ì—ì„œ dbì—ê´€í•´ í•„ìš”í•œ ë©”ì„œë“œë“¤ì„ ëª¨ì•„ë†“ì€ í´ë˜ìŠ¤
 class DBNomember{
 	
 	private Connection conn;
@@ -23,25 +23,25 @@ class DBNomember{
     ResultSet rs = null;
     PreparedStatement ps = null;
     
-	public DBNomember() {// connection°´Ã¼¸¦ »ı¼ºÇØ¼­ µğºñ¿¡ ¿¬°áÇØÁÜ
+	public DBNomember() {// connectionê°ì²´ë¥¼ ìƒì„±í•´ì„œ ë””ë¹„ì— ì—°ê²°í•´ì¤Œ
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
  
             conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
-//          System.out.println("¿¬°á¼º°ø");
+//          System.out.println("ì—°ê²°ì„±ê³µ");
  
         } catch (ClassNotFoundException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            System.out.println("Å¬·¡½º ÀûÀç ½ÇÆĞ!!");
+            System.out.println("í´ë˜ìŠ¤ ì ì¬ ì‹¤íŒ¨!!");
         } catch (SQLException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            System.out.println("¿¬°á ½ÇÆĞ!!");
+            System.out.println("ì—°ê²° ì‹¤íŒ¨!!");
         }
     }
 	
-	//sys.nomember DB¿¡ ÀÓ½ÃÄÚµå »ğÀÔÅ¬·¡½º
+	//sys.nomember DBì— ì„ì‹œì½”ë“œ ì‚½ì…í´ë˜ìŠ¤
     public String insertTemporarycode() {
     	Nomember n1 = new Nomember();
         String sql = "insert into java.nomember(temporarycode, created_date) values(?, ?);";
@@ -67,27 +67,27 @@ class DBNomember{
         return n1.gettem();
     }
     
-    //¾ÆÀÌµğ°¡ ÀÖ´ÂÁö ¾ø´ÂÁö ±¸º°ÇÏ´Â Å¬·¡½º
+    //ì•„ì´ë””ê°€ ìˆëŠ”ì§€ ì—†ëŠ”ì§€ êµ¬ë³„í•˜ëŠ” í´ë˜ìŠ¤
     public int setTemcode(String temporaryID) {
     	int result = 1;
     	
     	try {
             stmt = conn.createStatement();
             sql = "select * from java.nomember where temporarycode='" + temporaryID + "';";
-            rs = stmt.executeQuery(sql); // ÀĞ¾î¿À´Â°Å¶ó ´Ù¸£´Ù ºñ±³ÇØ    //¸®ÅÏÅ¸ÀÔÀÌ ResultSet
+            rs = stmt.executeQuery(sql); // ì½ì–´ì˜¤ëŠ”ê±°ë¼ ë‹¤ë¥´ë‹¤ ë¹„êµí•´    //ë¦¬í„´íƒ€ì…ì´ ResultSet
  
-            if (rs.next() == false)// id°¡ Á¸Àçx
+            if (rs.next() == false)// idê°€ ì¡´ì¬x
                result = 1;
-            else 				   // idÁ¸Àç
+            else 				   // idì¡´ì¬
                result = 0;         
         } catch (Exception ee) {
-            System.out.println("¹®Á¦ÀÖÀ½");
+            System.out.println("ë¬¸ì œìˆìŒ");
             ee.printStackTrace();
         }
     	return result;
     }
     
-    //ÇÏ·ç°¡ Áö³ª¸é ÀÓ½ÃÄÚµå°¡ »ç¶óÁö´Â Å¬·¡½º
+    //í•˜ë£¨ê°€ ì§€ë‚˜ë©´ ì„ì‹œì½”ë“œê°€ ì‚¬ë¼ì§€ëŠ” í´ë˜ìŠ¤
     public void autodelete() {
     	Nomember n1 = new Nomember();
     	
@@ -105,18 +105,18 @@ class DBNomember{
             }
            
         } catch (Exception ee) {
-            System.out.println("¹®Á¦ÀÖÀ½");
+            System.out.println("ë¬¸ì œìˆìŒ");
             ee.printStackTrace();
         }
     }
 }
 
-//ºñÈ¸¿øÀ» ³ªÅ¸³»´Â Å¬·¡½º
+//ë¹„íšŒì›ì„ ë‚˜íƒ€ë‚´ëŠ” í´ë˜ìŠ¤
 public class Nomember extends LoginDB{
 	private String temporaryID;
 	Scanner scan = new Scanner(System.in);
 	
-	//»ı¼ºÀÚ¸Ş¼­µå
+	//ìƒì„±ìë©”ì„œë“œ
 	public Nomember(String temporaryID) {
 		this.temporaryID = temporaryID;
 	}
@@ -130,31 +130,31 @@ public class Nomember extends LoginDB{
 		this.temporaryID = temporaryID;
 	}
 	
-	//DBNomember¿¡¼­ setTemcode()¸Ş¼­µå°¡Á®¿À´Â Å¬·¡½º
+	//DBNomemberì—ì„œ setTemcode()ë©”ì„œë“œê°€ì ¸ì˜¤ëŠ” í´ë˜ìŠ¤
 	public int setTemcode() {
 		int num;
 		String entertemporaryID;
 		DBNomember db1 = new DBNomember();
 		
-		System.out.print("ÀÓ½ÃÄÚµå : ");
+		System.out.print("ì„ì‹œì½”ë“œ : ");
 		entertemporaryID = scan.next();
-		num = db1.setTemcode(entertemporaryID);	//ÀÔ·ÂÇÑ ÀÓ½ÃÄÚµå°¡ ÀÖ´ÂÁö ¾ø´ÂÁö ÆÇº°ÇÏ±âÀ§ÇØ DBNomember¿¡¼­ setTemcode¸Ş¼­µå ºÒ·¯¿À±â
+		num = db1.setTemcode(entertemporaryID);	//ì…ë ¥í•œ ì„ì‹œì½”ë“œê°€ ìˆëŠ”ì§€ ì—†ëŠ”ì§€ íŒë³„í•˜ê¸°ìœ„í•´ DBNomemberì—ì„œ setTemcodeë©”ì„œë“œ ë¶ˆëŸ¬ì˜¤ê¸°
 		
 		return num;
 	}
 	
-	//ÀÓ½ÃÄÚµå ¹ß±Ş ¸Ş¼­µå
+	//ì„ì‹œì½”ë“œ ë°œê¸‰ ë©”ì„œë“œ
 	public void temporarycode() {
 		String temcode;
 		
 		for (int i = 0; i < 1; i++) {
-			temcode = UUID.randomUUID().toString().replaceAll("-", ""); // -¸¦ Á¦°ÅÇØ ÁÖ¾ú´Ù.
-		    temcode = temcode.substring(0, 8); //temcode¸¦ ¾Õ¿¡¼­ºÎÅÍ 8ÀÚ¸® Àß¶óÁÜ
+			temcode = UUID.randomUUID().toString().replaceAll("-", ""); // -ë¥¼ ì œê±°í•´ ì£¼ì—ˆë‹¤.
+		    temcode = temcode.substring(0, 8); //temcodeë¥¼ ì•ì—ì„œë¶€í„° 8ìë¦¬ ì˜ë¼ì¤Œ
 		    this.temporaryID = temcode;
 		}	
 	}		
 	
-	//ÀÓ½ÃÄÚµå ¹ß±Ş ³¯Â¥
+	//ì„ì‹œì½”ë“œ ë°œê¸‰ ë‚ ì§œ
 	public int created_date() {
 		Calendar cal = Calendar.getInstance();
 		int year = cal.get(Calendar.YEAR);
@@ -164,54 +164,54 @@ public class Nomember extends LoginDB{
 		return (year+month+date);
 	}
 	
-	//ºñÈ¸¿øÀ¸·Î ·Î±×ÀÎÇÏ±â
+	//ë¹„íšŒì›ìœ¼ë¡œ ë¡œê·¸ì¸í•˜ê¸°
 	public int letLogin() {
 		int num, choosenum;  	
 		System.out.println("---------------------------------------------");
-		System.out.println("<ºñÈ¸¿ø-·Î±×ÀÎ>");
-    	System.out.println("*1.È®ÀÎ   2.Ãë¼Ò ");
+		System.out.println("<ë¹„íšŒì›-ë¡œê·¸ì¸>");
+    	System.out.println("*1.í™•ì¸   2.ì·¨ì†Œ ");
     	
     	num = setTemcode();
     	
-    	if(num == 0) { //ÀÔ·ÂÇÑ ÀÓ½ÃÄÚµå°¡ DB¿¡ ÀÖÀ»¶§
+    	if(num == 0) { //ì…ë ¥í•œ ì„ì‹œì½”ë“œê°€ DBì— ìˆì„ë•Œ
     		choosenum = choosenum();
     		
     		switch(choosenum) {
-    		case 1 : //ÁÂ¼®¼±ÅÃÀ¸·Î ³Ñ¾î°¡±â
+    		case 1 : //ì¢Œì„ì„ íƒìœ¼ë¡œ ë„˜ì–´ê°€ê¸°
     			Seat s1 = new Seat();
     	    	s1.callSeat();
     			break;
-    		case 2 : //Àü(Ã³À½)À¸·Î µ¹¾Æ°¡±â
+    		case 2 : //ì „(ì²˜ìŒ)ìœ¼ë¡œ ëŒì•„ê°€ê¸°
     			Pcroom pc1 = new Pcroom(); 
 			 	pc1.main(null); 
 			 	break;
-    		default : //1,2¸¦ Á¦¿ÜÇÑ ¹øÈ£°¡ ÀÔ·ÂµÇ¾úÀ» ¶§ ½ÇÇà
-    			System.out.println("´Ù½Ã ÀÔ·ÂÇØÁÖ¼¼¿ä");
+    		default : //1,2ë¥¼ ì œì™¸í•œ ë²ˆí˜¸ê°€ ì…ë ¥ë˜ì—ˆì„ ë•Œ ì‹¤í–‰
+    			System.out.println("ë‹¤ì‹œ ì…ë ¥í•´ì£¼ì„¸ìš”");
     			letLogin(); 
     			break;  	 	
     		}
-    	}else if(num == 1) { //ÀÔ·ÂÇÑ ÀÓ½ÃÄÚµå°¡ DB¿¡ ¾÷À»¶§
-    		System.out.println("Ã£À¸½Ã´Â ÀÓ½ÃÄÚµå°¡ ¾ø½À´Ï´Ù. ´Ù½Ã ÀÔ·ÂÇØÁÖ¼¼¿ä.");
+    	}else if(num == 1) { //ì…ë ¥í•œ ì„ì‹œì½”ë“œê°€ DBì— ì—…ì„ë•Œ
+    		System.out.println("ì°¾ìœ¼ì‹œëŠ” ì„ì‹œì½”ë“œê°€ ì—†ìŠµë‹ˆë‹¤. ë‹¤ì‹œ ì…ë ¥í•´ì£¼ì„¸ìš”.");
     		letLogin();
     	}
     	return num;
 	}
 	
-	//¹øÈ£ ¼±ÅÃ
+	//ë²ˆí˜¸ ì„ íƒ
 	public int choosenum() {
 		int choosenum;
 
-		System.out.print("¹øÈ£ : ");
+		System.out.print("ë²ˆí˜¸ : ");
 		choosenum = scan.nextInt();
 		return choosenum;
 	}
 	
 	//toString()
 	public String toString() {
-		return "ÀÓ½ÃÄÚµå´Â " + temporaryID + "ÀÔ´Ï´Ù.";
+		return "ì„ì‹œì½”ë“œëŠ” " + temporaryID + "ì…ë‹ˆë‹¤.";
 	}
 	
-	//NomemberÀÇ ±â´ÉÀ» ´ãÀº Å¬·¡½º
+	//Nomemberì˜ ê¸°ëŠ¥ì„ ë‹´ì€ í´ë˜ìŠ¤
 	public void callNomember() {
 		int choosenum;
 		Scanner scan = new Scanner(System.in);
@@ -219,24 +219,24 @@ public class Nomember extends LoginDB{
 		DBNomember n1 = new DBNomember();
 		
 		System.out.println("---------------------------------------------");
-		System.out.println("<ÀÓ½ÃÄÚµå ¹ß±Ş>");
-		System.out.println("*1.È®ÀÎ	2.Ãë¼Ò");
+		System.out.println("<ì„ì‹œì½”ë“œ ë°œê¸‰>");
+		System.out.println("*1.í™•ì¸	2.ì·¨ì†Œ");
 		settem(n1.insertTemporarycode());
 		n1.autodelete();
 		System.out.println(toString());
 		choosenum = choosenum();
 		
 		switch(choosenum) {
-		case 1 : //ºñÈ¸¿ø·Î±×ÀÎ ºÒ·¯¿À±â
+		case 1 : //ë¹„íšŒì›ë¡œê·¸ì¸ ë¶ˆëŸ¬ì˜¤ê¸°
 			letLogin();  
 			break;
-		case 2 : //Àü(Ã³À½)À¸·Î µ¹¾Æ°¡±â
+		case 2 : //ì „(ì²˜ìŒ)ìœ¼ë¡œ ëŒì•„ê°€ê¸°
 			Pcroom pc1 = new Pcroom(); 
 			System.out.println("");
 			pc1.main(null);  
 			break;
-		default : //1,2¸¦ Á¦¿ÜÇÑ ¹øÈ£°¡ ¼±ÅÃµÇ¾úÀ» ¶§ ½ÇÇà
-			System.out.println("´Ù½ÃÀÔ·ÂÇØÁÖ¼¼¿ä."); 
+		default : //1,2ë¥¼ ì œì™¸í•œ ë²ˆí˜¸ê°€ ì„ íƒë˜ì—ˆì„ ë•Œ ì‹¤í–‰
+			System.out.println("ë‹¤ì‹œì…ë ¥í•´ì£¼ì„¸ìš”."); 
 			callNomember(); 
 			break;
 		}

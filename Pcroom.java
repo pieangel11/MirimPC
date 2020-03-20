@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-//¹Ì¸²PCÇÁ·Î±×·¥ ½ÇÇà¹®
+//ë¯¸ë¦¼PCí”„ë¡œê·¸ë¨ ì‹¤í–‰ë¬¸
 public class Pcroom {
 
 	public static void main(String[] args) {
@@ -9,27 +9,27 @@ public class Pcroom {
 		int functionnum;
 		
 		System.out.println("---------------------------------------------");
-		System.out.println("¢Ñ¹Ì¸²PC¿¡ ¿À½Å°Å¸¦ È¯¿µÇÕ´Ï´Ù¢Ğ \n");
-		System.out.println("<¹øÈ£¸¦ ÀÔ·ÂÇØÁÖ¼¼¿ä>");
-		System.out.println("1.È¸¿ø     2.ºñÈ¸¿ø     3.È¸¿ø°¡ÀÔ");
-		System.out.print("¹øÈ£ : ");
+		System.out.println("â˜ë¯¸ë¦¼PCì— ì˜¤ì‹ ê±°ë¥¼ í™˜ì˜í•©ë‹ˆë‹¤â˜œ \n");
+		System.out.println("<ë²ˆí˜¸ë¥¼ ì…ë ¥í•´ì£¼ì„¸ìš”>");
+		System.out.println("1.íšŒì›     2.ë¹„íšŒì›     3.íšŒì›ê°€ì…");
+		System.out.print("ë²ˆí˜¸ : ");
 		functionnum = scan.nextInt();
 		
 		switch(functionnum) {
-		case 1: //È¸¿øÅ¬·¡½º ºÒ·¯¿À±â
+		case 1: //íšŒì›í´ë˜ìŠ¤ ë¶ˆëŸ¬ì˜¤ê¸°
 			member m1 = new member();  
 			m1.callMember();
 			break;
-		case 2: //ºñÈ¸¿øÅ¬·¡½º ºÒ·¯¿À±â
+		case 2: //ë¹„íšŒì›í´ë˜ìŠ¤ ë¶ˆëŸ¬ì˜¤ê¸°
 			Nomember n1 = new Nomember();  
 			n1.callNomember();
 			break;
-		case 3: //È¸¿ø°¡ÀÔÅ¬·¡½º ºÒ·¯¿À±â
+		case 3: //íšŒì›ê°€ì…í´ë˜ìŠ¤ ë¶ˆëŸ¬ì˜¤ê¸°
 			Signup s1 = new Signup();   
 			s1.callSignup();
 			break;
-		default: //1,2,3ÀÌ¿ÜÀÇ ¹øÈ£¸¦ ³Ö¾úÀ»¶§ ½ÇÇà
-			System.out.println("¹øÈ£¸¦ Àß¸ø ÀÔ·ÂÇÏ¼Ì½À´Ï´Ù. ´Ù½Ã ½ÇÇàÇÏ¼¼¿ä."); 
+		default: //1,2,3ì´ì™¸ì˜ ë²ˆí˜¸ë¥¼ ë„£ì—ˆì„ë•Œ ì‹¤í–‰
+			System.out.println("ë²ˆí˜¸ë¥¼ ì˜ëª» ì…ë ¥í•˜ì…¨ìŠµë‹ˆë‹¤. ë‹¤ì‹œ ì‹¤í–‰í•˜ì„¸ìš”."); 
 			break;  		
 		}
 	}

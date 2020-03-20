@@ -6,9 +6,9 @@ public class Payment {
 	
 	Scanner scan = new Scanner(System.in);
 		
-	//µ·ÀÇÁ¾·ù
-	private int inputamount;		//ÅõÀÔ±İ¾×	 -> ³ÖÀºµ· 
-	private int returnamount;		//¹İÈ¯±İ¾×	 -> °Å½º¸§µ·
+	//ëˆì˜ì¢…ë¥˜
+	private int inputamount;		//íˆ¬ì…ê¸ˆì•¡	 -> ë„£ì€ëˆ 
+	private int returnamount;		//ë°˜í™˜ê¸ˆì•¡	 -> ê±°ìŠ¤ë¦„ëˆ
 	
 	//getter and setter
 	public void setCard() {
@@ -24,45 +24,45 @@ public class Payment {
 		return money;
 	}
 
-	//Á¾·á
+	//ì¢…ë£Œ
 	boolean payment = true;
 	
-	//°áÁ¦¼ö´Ü
+	//ê²°ì œìˆ˜ë‹¨
 	public void setPayment(int result) {
 		
 		System.out.println("---------------------------------------------");
-		System.out.println("<°áÁ¦>");
-		System.out.println("1.Ä«µå    2.Çö±İ   3.Ãë¼Ò");
-		System.out.print("¹øÈ£ÀÔ·Â : ");
-		int num = scan.nextInt();		//°áÁ¦ ¼ö´Ü ÀÔ·Â
+		System.out.println("<ê²°ì œ>");
+		System.out.println("1.ì¹´ë“œ    2.í˜„ê¸ˆ   3.ì·¨ì†Œ");
+		System.out.print("ë²ˆí˜¸ì…ë ¥ : ");
+		int num = scan.nextInt();		//ê²°ì œ ìˆ˜ë‹¨ ì…ë ¥
 		switch(num) {		
 			case 1:
-				setCardpayment(result);		//Ä«µå
+				setCardpayment(result);		//ì¹´ë“œ
 				break;
 			case 2:
-				setMoneypayment(result);	//Çö±İ
+				setMoneypayment(result);	//í˜„ê¸ˆ
 				break;
 			case 3:
-				Pcroom p1 = new Pcroom();   //Ã³À½À¸·Î
+				Pcroom p1 = new Pcroom();   //ì²˜ìŒìœ¼ë¡œ
 				p1.main(null);   
 				break;
 			default:
-				System.out.println("´Ù½ÃÀÔ·ÂÇÏ¼¼¿ä"); //´Ù½ÃÀÔ·Â
+				System.out.println("ë‹¤ì‹œì…ë ¥í•˜ì„¸ìš”"); //ë‹¤ì‹œì…ë ¥
 				setPayment(result);
 				break;
 		}
-		Payment.Exit();			//´ÙÀ½±¸¹®À¸·Î ÀÌµ¿
+		Payment.Exit();			//ë‹¤ìŒêµ¬ë¬¸ìœ¼ë¡œ ì´ë™
 			payment = false;
 	}
 	
-	//Ä«µå°áÁ¦ ¸Ş¼­µå	
+	//ì¹´ë“œê²°ì œ ë©”ì„œë“œ	
 	public void setCardpayment(int result) {
 		System.out.println("---------------------------------------------");
-		System.out.println("<Ä«µå°áÁ¦>");	
-		System.out.println("1.°áÁ¦  2.Ãë¼Ò");
-		System.out.println("°áÁ¦ ±İ¾× " + result + "¿ø ÀÔ´Ï´Ù");		//°áÁ¦±İ¾×		
-		System.out.print("¹øÈ£¸¦ ÀÔ·ÂÇÏ¼¼¿ä : ");		
-		int cardnum = scan.nextInt();			//Ä«µå°áÁ¦ ÀÔ·Â
+		System.out.println("<ì¹´ë“œê²°ì œ>");	
+		System.out.println("1.ê²°ì œ  2.ì·¨ì†Œ");
+		System.out.println("ê²°ì œ ê¸ˆì•¡ " + result + "ì› ì…ë‹ˆë‹¤");		//ê²°ì œê¸ˆì•¡		
+		System.out.print("ë²ˆí˜¸ë¥¼ ì…ë ¥í•˜ì„¸ìš” : ");		
+		int cardnum = scan.nextInt();			//ì¹´ë“œê²°ì œ ì…ë ¥
 		switch(cardnum) {
 			case 1:
 				setcountdown(); break;
@@ -70,34 +70,34 @@ public class Payment {
 				Pcroom p1 = new Pcroom();
 				p1.main(null);   break;
 			default:
-				System.out.println("´Ù½ÃÀÔ·ÂÇÏ¼¼¿ä");	//´ÙÀ½±¸¹®À¸·ÎÀÌµ¿
+				System.out.println("ë‹¤ì‹œì…ë ¥í•˜ì„¸ìš”");	//ë‹¤ìŒêµ¬ë¬¸ìœ¼ë¡œì´ë™
 				break;
 		}
 	}
 	
-	//Çö±İ°áÁ¦ ¸Ş¼­µå
+	//í˜„ê¸ˆê²°ì œ ë©”ì„œë“œ
 	public void setMoneypayment(int result) {
 		
 		System.out.println("---------------------------------------------");
-		System.out.println("<Çö±İ°áÁ¦>");
-		System.out.println("1.°áÁ¦  2.Ãë¼Ò");
-		System.out.print("¹øÈ£¸¦ ÀÔ·ÂÇÏ¼¼¿ä : ");
-		int cashpayment = scan.nextInt();		//Çö±İ°áÁ¦ ÀÔ·Â
+		System.out.println("<í˜„ê¸ˆê²°ì œ>");
+		System.out.println("1.ê²°ì œ  2.ì·¨ì†Œ");
+		System.out.print("ë²ˆí˜¸ë¥¼ ì…ë ¥í•˜ì„¸ìš” : ");
+		int cashpayment = scan.nextInt();		//í˜„ê¸ˆê²°ì œ ì…ë ¥
 		
 		switch(cashpayment) {
 			case 1:
 				System.out.println("");
-				System.out.print("ÅõÀÔ±İ¾×À» ÀÔ·ÂÇÏ¼¼¿ä : ");		
-				inputamount = scan.nextInt();		//³ÖÀºµ·ÀÔ·Â
+				System.out.print("íˆ¬ì…ê¸ˆì•¡ì„ ì…ë ¥í•˜ì„¸ìš” : ");		
+				inputamount = scan.nextInt();		//ë„£ì€ëˆì…ë ¥
 				System.out.println("");
 				
 				if(inputamount >= result) {	
-					System.out.println("°áÁ¦ ±İ¾×Àº" + result + "¿ø ÀÔ´Ï´Ù");	//³»¾ßÇÒµ·
+					System.out.println("ê²°ì œ ê¸ˆì•¡ì€" + result + "ì› ì…ë‹ˆë‹¤");	//ë‚´ì•¼í• ëˆ
 					setChange(result);
-					System.out.println(toString());	//¹İÈ¯±İ¾×->°Å½º¸§µ·
+					System.out.println(toString());	//ë°˜í™˜ê¸ˆì•¡->ê±°ìŠ¤ë¦„ëˆ
 					setcountdown();
 				}else
-					System.out.println("ÀÜ¾×ÀÌ ºÎÁ·ÇÕ´Ï´Ù");
+					System.out.println("ì”ì•¡ì´ ë¶€ì¡±í•©ë‹ˆë‹¤");
 				
 				setMoneypayment(result);
 				break;
@@ -105,28 +105,28 @@ public class Payment {
 				Pcroom p1 = new Pcroom();
 				p1.main(null);   break;
 			default:
-				System.out.println("´Ù½ÃÀÔ·ÂÇÏ¼¼¿ä");	//´ÙÀ½±¸¹®À¸·Î ÀÌµ¿
+				System.out.println("ë‹¤ì‹œì…ë ¥í•˜ì„¸ìš”");	//ë‹¤ìŒêµ¬ë¬¸ìœ¼ë¡œ ì´ë™
 				break;
 		}
 		Payment.Exit();
 		payment = false;
 	}
 	
-	//°Å½º¸§µ· ¸Ş¼­µå
+	//ê±°ìŠ¤ë¦„ëˆ ë©”ì„œë“œ
 	public void setChange(int result) {
-		returnamount = inputamount - result;	//°Å½º¸§µ· = ÀÔ·ÂÇÑ°ª - °áÁ¦±İ¾×
+		returnamount = inputamount - result;	//ê±°ìŠ¤ë¦„ëˆ = ì…ë ¥í•œê°’ - ê²°ì œê¸ˆì•¡
 	}
-	//¹İÈ¯±İ¾× ¿À¹ö¶óÀÌµù
+	//ë°˜í™˜ê¸ˆì•¡ ì˜¤ë²„ë¼ì´ë”©
 	@Override
 	public String toString() {
-		return "°Å½º¸§µ·Àº " + returnamount + "¿ø ÀÔ´Ï´Ù";	
+		return "ê±°ìŠ¤ë¦„ëˆì€ " + returnamount + "ì› ì…ë‹ˆë‹¤";	
 	}
 	
 	public void setcountdown() {
 		
-	//Ä«¿îÆ®´Ù¿î
-		System.out.println("\n<°áÁ¦>");
-		System.out.println("*5ÃÊµÚ ÀÚµ¿À¸·Î ÃÊ±âÈ­¸éÀ¸·Î µ¹¾Æ°©´Ï´Ù");
+	//ì¹´ìš´íŠ¸ë‹¤ìš´
+		System.out.println("\n<ê²°ì œ>");
+		System.out.println("*5ì´ˆë’¤ ìë™ìœ¼ë¡œ ì´ˆê¸°í™”ë©´ìœ¼ë¡œ ëŒì•„ê°‘ë‹ˆë‹¤");
 			for(int i=5; i>=0; i--) {
 				
 				for(long j=0; j<=2099999999; j++) {
@@ -140,13 +140,13 @@ public class Payment {
 				System.out.println(i);
 			}//for i
 			
-			System.out.println("°áÁ¦°¡ ¿Ï·áµÇ¾ú½À´Ï´Ù. °¨»çÇÕ´Ï´Ù   ");
+			System.out.println("ê²°ì œê°€ ì™„ë£Œë˜ì—ˆìŠµë‹ˆë‹¤. ê°ì‚¬í•©ë‹ˆë‹¤   ");
 			System.out.println("");
-			Pcroom a = new Pcroom();	//¸ŞÀÎ °´Ã¼ ºÒ·¯¿È
-			a.main(null);	//¸ŞÀÎÈ­¸éÀ¸·Î
+			Pcroom a = new Pcroom();	//ë©”ì¸ ê°ì²´ ë¶ˆëŸ¬ì˜´
+			a.main(null);	//ë©”ì¸í™”ë©´ìœ¼ë¡œ
 	}
 			
-	//Á¾·á
+	//ì¢…ë£Œ
 	static void Exit() {
 		System.exit(0);
 	}

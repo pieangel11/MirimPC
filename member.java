@@ -5,7 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 
-//memberÅ¬·¡½º¿¡¼­ db¿¡°üÇØ ÇÊ¿äÇÑ ¸Ş¼­µåµéÀ» ¸ğ¾Æ³õÀº Å¬·¡½º
+//memberí´ë˜ìŠ¤ì—ì„œ dbì—ê´€í•´ í•„ìš”í•œ ë©”ì„œë“œë“¤ì„ ëª¨ì•„ë†“ì€ í´ë˜ìŠ¤
 class DBmember { 
 	static final String USERNAME = "root";
 	private static final String PASSWORD = "9970q!q!a!a!";
@@ -14,72 +14,72 @@ class DBmember {
 	
 	Scanner scan = new Scanner(System.in);
 	
-	//¾ÆÀÌµğ¸¦ Ã£Àº ÈÄ ¹øÈ£¼±ÅÃÇÏ´Â ¸Ş¼­µå
+	//ì•„ì´ë””ë¥¼ ì°¾ì€ í›„ ë²ˆí˜¸ì„ íƒí•˜ëŠ” ë©”ì„œë“œ
 	public void chooseNum() {  
 		int chooseNum;
-		System.out.print("¹øÈ£ : ");
+		System.out.print("ë²ˆí˜¸ : ");
 		chooseNum = scan.nextInt();
 		
 		switch(chooseNum) {  
-		case 1 : //È®ÀÎÀ» ¼±ÅÃÇÏ¸é LoginÅ¬·¡½º¸¦ ºÒ·¯¿È
+		case 1 : //í™•ì¸ì„ ì„ íƒí•˜ë©´ Loginí´ë˜ìŠ¤ë¥¼ ë¶ˆëŸ¬ì˜´
 			Login l1 = new Login();
 			l1.callLogin();	
 			break;
-		case 2 : //Ãë¼Ò¸¦ ¼±ÅÃÇÏ¸é memberÅ¬·¡½º¸¦ ºÒ·¯¿È
+		case 2 : //ì·¨ì†Œë¥¼ ì„ íƒí•˜ë©´ memberí´ë˜ìŠ¤ë¥¼ ë¶ˆëŸ¬ì˜´
 			member m1 = new member();
 			m1.callMember();  
 			break;
-		default : //1,2¸¦ Á¦¿ÜÇÑ ´Ù¸¥ ¹øÈ£¸¦ ¼±ÅÃÇÑ °æ¿ì ½ÇÇà
-			System.out.println("´Ù½ÃÀÔ·ÂÇØÁÖ¼¼¿ä.");
+		default : //1,2ë¥¼ ì œì™¸í•œ ë‹¤ë¥¸ ë²ˆí˜¸ë¥¼ ì„ íƒí•œ ê²½ìš° ì‹¤í–‰
+			System.out.println("ë‹¤ì‹œì…ë ¥í•´ì£¼ì„¸ìš”.");
 			chooseNum();  
 			break;
 		}
 	}
-	//¾ÆÀÌµğ¸¦ Ã£´Â ¸Ş¼­µå
+	//ì•„ì´ë””ë¥¼ ì°¾ëŠ” ë©”ì„œë“œ
 	public void FoundID(int choose) {
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 		    Connection conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
-		    String email ; //ÀÌ¸ŞÀÏ
-		    String number; //ÀüÈ­¹øÈ£
+		    String email ; //ì´ë©”ì¼
+		    String number; //ì „í™”ë²ˆí˜¸
 		         
 		    Statement stmt = conn.createStatement();
 		    ResultSet rs = null;
 		         
-		    System.out.println("\nÀÌ¸ŞÀÏ(1) ¶Ç´Â ÀüÈ­¹øÈ£(2)¸¦ Áß ÀÔ·ÂÇÒ °ÍÀÇ ¹øÈ£¸¦ ÀÔ·ÂÇØÁÖ¼¼¿ä");
+		    System.out.println("\nì´ë©”ì¼(1) ë˜ëŠ” ì „í™”ë²ˆí˜¸(2)ë¥¼ ì¤‘ ì…ë ¥í•  ê²ƒì˜ ë²ˆí˜¸ë¥¼ ì…ë ¥í•´ì£¼ì„¸ìš”");
 		    System.out.print("1 or 2 : ");
 		    choose = scan.nextInt();
 			 
 		    switch(choose) {
-		    case 1 : //Email·Î ¾ÆÀÌµğÃ£±â
+		    case 1 : //Emailë¡œ ì•„ì´ë””ì°¾ê¸°
 		    	System.out.println("---------------------------------------------");
-		    	System.out.println("<Email·Î ¾ÆÀÌµğ Ã£±â>");
-		    	System.out.println("*1.È®ÀÎ    2.Ãë¼Ò");
-		    	System.out.print("ÀÌ¸ŞÀÏÀ» ÀÔ·ÂÇØÁÖ¼¼¿ä: "); 
+		    	System.out.println("<Emailë¡œ ì•„ì´ë”” ì°¾ê¸°>");
+		    	System.out.println("*1.í™•ì¸    2.ì·¨ì†Œ");
+		    	System.out.print("ì´ë©”ì¼ì„ ì…ë ¥í•´ì£¼ì„¸ìš”: "); 
 		       	email = scan.next();
 		       		 
 		       	String sql = "SELECT * FROM java.member where email ='" + email + "';";
 		       	rs = stmt.executeQuery(sql);
-		       	if(rs.next()) { //¾ÆÀÌµğ°¡ ÀÖ´ÂÁö(ÀÖÀ¸¸é if¹® ½ÇÇà)
-		       		System.out.println("Ã£À¸½Ã´Â ID´Â " + rs.getString("ID") + "ÀÔ´Ï´Ù.");}
+		       	if(rs.next()) { //ì•„ì´ë””ê°€ ìˆëŠ”ì§€(ìˆìœ¼ë©´ ifë¬¸ ì‹¤í–‰)
+		       		System.out.println("ì°¾ìœ¼ì‹œëŠ” IDëŠ” " + rs.getString("ID") + "ì…ë‹ˆë‹¤.");}
 		       	chooseNum(); 
 		       	break;
-		    case 2 : //ÀüÈ­¹øÈ£·Î ¾ÆÀÌµğÃ£±â
+		    case 2 : //ì „í™”ë²ˆí˜¸ë¡œ ì•„ì´ë””ì°¾ê¸°
 		    	System.out.println("---------------------------------------------");
-		    	System.out.println("<ÀüÈ­¹øÈ£·Î ¾ÆÀÌµğ Ã£±â>");
-		    	System.out.println("*1.È®ÀÎ    2.Ãë¼Ò");
-		    	System.out.print("ÀüÈ­¹øÈ£¸¦ ÀÔ·ÂÇØÁÖ¼¼¿ä: ");
+		    	System.out.println("<ì „í™”ë²ˆí˜¸ë¡œ ì•„ì´ë”” ì°¾ê¸°>");
+		    	System.out.println("*1.í™•ì¸    2.ì·¨ì†Œ");
+		    	System.out.print("ì „í™”ë²ˆí˜¸ë¥¼ ì…ë ¥í•´ì£¼ì„¸ìš”: ");
 		       	number = scan.next();
 		       		 
 		       	sql = "SELECT * FROM java.member where number ='" + number + "';";
 		       	rs = stmt.executeQuery(sql);	
-		       	if(rs.next()) { //¾ÆÀÌµğ°¡ ÀÖ´ÂÁö(ÀÖÀ¸¸é if¹® ½ÇÇà)
-		       		System.out.println("Ã£À¸½Ã´Â ID´Â " + rs.getString("ID") + "ÀÔ´Ï´Ù.");}
+		       	if(rs.next()) { //ì•„ì´ë””ê°€ ìˆëŠ”ì§€(ìˆìœ¼ë©´ ifë¬¸ ì‹¤í–‰)
+		       		System.out.println("ì°¾ìœ¼ì‹œëŠ” IDëŠ” " + rs.getString("ID") + "ì…ë‹ˆë‹¤.");}
 		       	chooseNum();
 		       	break;
-		    default : //1,2¸¦ Á¦¿ÜÇÑ ´Ù¸¥ ¹øÈ£¸¦ ÀÔ·ÂÇßÀ» ¶§ ½ÇÇà
-		    	System.out.println("´Ù½Ã ÀÔ·ÂÇØÁÖ¼¼¿ä");
-		    	FoundID(0); //ÀÚ½ÅÀ» ºÒ·¯¿Í ¹İº¹
+		    default : //1,2ë¥¼ ì œì™¸í•œ ë‹¤ë¥¸ ë²ˆí˜¸ë¥¼ ì…ë ¥í–ˆì„ ë•Œ ì‹¤í–‰
+		    	System.out.println("ë‹¤ì‹œ ì…ë ¥í•´ì£¼ì„¸ìš”");
+		    	FoundID(0); //ìì‹ ì„ ë¶ˆëŸ¬ì™€ ë°˜ë³µ
 		    	break; 
 		    }
 		}catch(Exception e) { 
@@ -89,16 +89,16 @@ class DBmember {
 	}
 }
 
-//memberÅ¬·¡½º
+//memberí´ë˜ìŠ¤
 public class member{
-	private String Name; //ÀÌ¸§
-	private String ID; //¾ÆÀÌµğ
-	private String password; //ºñ¹Ğ¹øÈ£
-	private String email; //ÀÌ¸ŞÀÏ
-	private String number; //ÀüÈ­¹øÈ£
+	private String Name; //ì´ë¦„
+	private String ID; //ì•„ì´ë””
+	private String password; //ë¹„ë°€ë²ˆí˜¸
+	private String email; //ì´ë©”ì¼
+	private String number; //ì „í™”ë²ˆí˜¸
 	Scanner scan = new Scanner(System.in);
 	
-	//»ı¼ºÀÚ ¸Ş¼­µå
+	//ìƒì„±ì ë©”ì„œë“œ
 	public member(String name, String iD, String password, String email, String number) {
 		super();
 		Name = name;
@@ -141,41 +141,41 @@ public class member{
 		this.number = number;
 	}
 	
-	//member¸¦ ºÒ·¯¿ÔÀ»¶§ ¹øÈ£¼±ÅÃ¸Ş¼­µå
+	//memberë¥¼ ë¶ˆëŸ¬ì™”ì„ë•Œ ë²ˆí˜¸ì„ íƒë©”ì„œë“œ
 	public void choosenum() {
 		int choosenum;
 
-		System.out.print("¹øÈ£ : ");
+		System.out.print("ë²ˆí˜¸ : ");
 		choosenum = scan.nextInt();
 		
 		switch(choosenum) {
-	    case 1 : //·Î±×ÀÎÅ¬·¡½º ºÒ·¯¿À±â
+	    case 1 : //ë¡œê·¸ì¸í´ë˜ìŠ¤ ë¶ˆëŸ¬ì˜¤ê¸°
 	    	Login l1 = new Login();
 	    	l1.callLogin();
 	    	break;
-	    case 2 : //¾ÕÀ¸·Î µ¹¾Æ°¡±â
+	    case 2 : //ì•ìœ¼ë¡œ ëŒì•„ê°€ê¸°
 	    	Pcroom pc1 = new Pcroom(); 
 	    	pc1.main(null); 
 	    	break;
-	    case 3 : //¾ÆÀÌµğÃ£±â ºÒ·¯¿À±â
+	    case 3 : //ì•„ì´ë””ì°¾ê¸° ë¶ˆëŸ¬ì˜¤ê¸°
 	    	DBmember dbm1 = new DBmember();
 	    	dbm1.FoundID(0);
 	    	break;
-	    default : //1,2,3À» Á¦¿ÜÇÑ ¹øÈ£¸¦ ¼±ÅÃÇßÀ» ¶§
-	    	System.out.println("´Ù½ÃÀÔ·ÂÇØÁÖ¼¼¿ä. \n"); 
+	    default : //1,2,3ì„ ì œì™¸í•œ ë²ˆí˜¸ë¥¼ ì„ íƒí–ˆì„ ë•Œ
+	    	System.out.println("ë‹¤ì‹œì…ë ¥í•´ì£¼ì„¸ìš”. \n"); 
 	    	choosenum();
 	    	break;
 		}
 	}
 	
-	//memberÀÇ ±â´ÉÀ» ´ãÀº Å¬·¡½º
+	//memberì˜ ê¸°ëŠ¥ì„ ë‹´ì€ í´ë˜ìŠ¤
 	public void callMember() {
 		// TODO Auto-generated method stub
 		DBmember m1 = new DBmember();
 		
 		System.out.println("---------------------------------------------");
-		System.out.println("<È¸¿ø-·Î±×ÀÎ>");
-		System.out.println("*1.·Î±×ÀÎÇÏ±â   2.Ãë¼Ò    3.¾ÆÀÌµğÃ£±â");
+		System.out.println("<íšŒì›-ë¡œê·¸ì¸>");
+		System.out.println("*1.ë¡œê·¸ì¸í•˜ê¸°   2.ì·¨ì†Œ    3.ì•„ì´ë””ì°¾ê¸°");
 		
 		choosenum();	
 	}

@@ -20,24 +20,24 @@ class DBSeat extends LoginDB{
     String sql = null;
     ResultSet rs = null;	
     
-    //DB¿¡ ¿¬°áÇÏ±â
+    //DBì— ì—°ê²°í•˜ê¸°
     public DBSeat() {
 		try {
             Class.forName("com.mysql.cj.jdbc.Driver"); 
             conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
-//         System.out.println("¿¬°á¼º°ø");
+//         System.out.println("ì—°ê²°ì„±ê³µ");
  
         } catch (ClassNotFoundException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            System.out.println("Å¬·¡½º ÀûÀç ½ÇÆĞ!!");
+            System.out.println("í´ë˜ìŠ¤ ì ì¬ ì‹¤íŒ¨!!");
         } catch (SQLException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            System.out.println("¿¬°á ½ÇÆĞ!!");
+            System.out.println("ì—°ê²° ì‹¤íŒ¨!!");
         }	
 	}
-    //DB¿¡ id¿Í  ÁÂ¼®¹øÈ£ »ğÀÔÇÏ±â
+    //DBì— idì™€  ì¢Œì„ë²ˆí˜¸ ì‚½ì…í•˜ê¸°
     public void insertDB() {
     	PreparedStatement pstmt = null;
     	String id = null;
@@ -47,7 +47,7 @@ class DBSeat extends LoginDB{
 		String sql = "insert into java.seat(ID, seat_number) values(?,?);";
         
         try {     	
-        	//id ÀĞ¾î¿À±â
+        	//id ì½ì–´ì˜¤ê¸°
         	try {
                 File aFile = new File("id.txt");
                 FileReader fileReader = new FileReader(aFile);
@@ -59,7 +59,7 @@ class DBSeat extends LoginDB{
                 }
                 reader.close();
             } catch(Exception ex) {
-            	System.out.println("¹®Á¦ÀÖÀ½");
+            	System.out.println("ë¬¸ì œìˆìŒ");
             }
         	try {
         		int dt;
@@ -71,7 +71,7 @@ class DBSeat extends LoginDB{
         		}
                 sc.close();
         	}catch(Exception ex) {
-        		System.out.println("¹®Á¦ÀÖÀ½");
+        		System.out.println("ë¬¸ì œìˆìŒ");
             }
         	pstmt = conn.prepareStatement(sql);
         	pstmt.setString(1, id);
@@ -90,7 +90,7 @@ class DBSeat extends LoginDB{
             }
         }
 	}
-    //³²Àº ÁÂ¼® È®ÀÎÇÏ´Â ¸Ş¼­µå
+    //ë‚¨ì€ ì¢Œì„ í™•ì¸í•˜ëŠ” ë©”ì„œë“œ
     public void remaining_seat() {
     	int dbseat = -1;
     	int num = 1;
@@ -114,7 +114,7 @@ class DBSeat extends LoginDB{
     		}
             sc.close();
     	}catch(Exception ex) {
-    		System.out.println("¹®Á¦ÀÖÀ½");
+    		System.out.println("ë¬¸ì œìˆìŒ");
         }
     	
     	try {
@@ -132,11 +132,11 @@ class DBSeat extends LoginDB{
     		int myCol = (seat % 10 == 0) ? 9 : seat % 10 - 1;
     		seat_number[myRow][myCol] = 0;
         } catch (Exception ee) {
-            System.out.println("¹®Á¦ÀÖÀ½");
+            System.out.println("ë¬¸ì œìˆìŒ");
             ee.printStackTrace();
         }    	
     	
-    	System.out.println("\n<ÇöÀç ³²Àº ÁÂ¼®>");
+    	System.out.println("\n<í˜„ì¬ ë‚¨ì€ ì¢Œì„>");
 		for (int i = 0; i < seat_number.length; i++) {
 			for (int j = 0; j < seat_number[0].length; j++) {
 				System.out.printf("["+"%3s",seat_number[i][j]+"]");
@@ -144,7 +144,7 @@ class DBSeat extends LoginDB{
 			System.out.println();			
 		}
     }
-    //¼±ÅÃÇÑ ÀÚ¸®°¡ ÀÖ´ÂÁö ¾ø´ÂÁö
+    //ì„ íƒí•œ ìë¦¬ê°€ ìˆëŠ”ì§€ ì—†ëŠ”ì§€
     public void seat_availability() {
     	int seat = 0;
     	int dbseat = -1;
@@ -164,19 +164,19 @@ class DBSeat extends LoginDB{
         		}
                 sc.close();
         	}catch(Exception ex) {
-        		System.out.println("¹®Á¦ÀÖÀ½");
+        		System.out.println("ë¬¸ì œìˆìŒ");
             }
             
             while(rs.next()) {
             	dbseat = rs.getInt("seat_number");
             	if(dbseat == seat) {
             		Seat s1 = new Seat();
-                	System.out.println("ÀÚ¸®ÀÖÀ½");
+                	System.out.println("ìë¦¬ìˆìŒ");
                 	s1.seat();
                 }
             }
         } catch (Exception ee) {
-            System.out.println("¹®Á¦ÀÖÀ½");
+            System.out.println("ë¬¸ì œìˆìŒ");
             ee.printStackTrace();
         }
     	
@@ -189,7 +189,7 @@ public class Seat {
 	private int seat;
 	private String ID;
 	
-	//»ı¼ºÀÚ¸Ş¼Òµå
+	//ìƒì„±ìë©”ì†Œë“œ
 	public Seat(int seat, String iD) {
 		super();
 		this.seat = seat;
@@ -209,30 +209,30 @@ public class Seat {
 	public void setID(String iD) {
 		this.ID = iD;
 	}
-	//ÁÂ¼®Ãâ·Â
+	//ì¢Œì„ì¶œë ¥
 	public void seat() {
 		Scanner scan = new Scanner(System.in);
 		PrintWriter writer;
 		
 		System.out.println("---------------------------------------------");
-		System.out.println("<ÁÂ¼® ¼±ÅÃ>");
-		System.out.println("[01]~[30]±îÁö ÀÔ·ÂÇÏ¼¼¿ä! \n");
+		System.out.println("<ì¢Œì„ ì„ íƒ>");
+		System.out.println("[01]~[30]ê¹Œì§€ ì…ë ¥í•˜ì„¸ìš”! \n");
 		System.out.println(" [01]   [02]   [03]   [04]   [05]   [06]   [07]   [08]   [09]   [10]");
 		System.out.println(" [11]   [12]   [13]   [14]   [15]   [16]   [17]   [18]   [19]   [20]");
 		System.out.println(" [21]   [22]   [23]   [24]   [25]   [26]   [27]   [28]   [29]   [30]");
 		System.out.println("");
 		
-		System.out.print("ÁÂ¼®¹øÈ£ ÀÔ·Â : ");
+		System.out.print("ì¢Œì„ë²ˆí˜¸ ì…ë ¥ : ");
 		int mySeat = scan.nextInt();
 		try {
             writer = new PrintWriter(new BufferedWriter(new FileWriter("seat.txt")));
             writer.printf("%d\n",mySeat);
             writer.close();
         } catch(Exception ex) {
-        	System.out.println("¹®Á¦ÀÖÀ½");
+        	System.out.println("ë¬¸ì œìˆìŒ");
         }
 	}
-	//seatÀÇ ±â´ÉÀ» ´ãÀº ¸Ş¼Òµå
+	//seatì˜ ê¸°ëŠ¥ì„ ë‹´ì€ ë©”ì†Œë“œ
 	public void callSeat() {
 		DBSeat ds1 = new DBSeat();
 		

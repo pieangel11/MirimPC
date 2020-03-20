@@ -3,9 +3,9 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.util.regex.Pattern; //ÆĞ½º¿öµå³ª ÀÌ¸ŞÀÏ È®ÀÎ°°Àº ¹®ÀÚ¿­ Á¦ÇÑ Á¶°ÇÀ» ³ªÅ¸³»±â À§ÇØ »ç¿ë
+import java.util.regex.Pattern; //íŒ¨ìŠ¤ì›Œë“œë‚˜ ì´ë©”ì¼ í™•ì¸ê°™ì€ ë¬¸ìì—´ ì œí•œ ì¡°ê±´ì„ ë‚˜íƒ€ë‚´ê¸° ìœ„í•´ ì‚¬ìš©
 
-//SignupÅ¬·¡½º¿¡¼­ db¿¡°üÇØ ÇÊ¿äÇÑ ¸Ş¼­µåµéÀ» ¸ğ¾Æ³õÀº Å¬·¡½º
+//Signupí´ë˜ìŠ¤ì—ì„œ dbì—ê´€í•´ í•„ìš”í•œ ë©”ì„œë“œë“¤ì„ ëª¨ì•„ë†“ì€ í´ë˜ìŠ¤
 class Signup1 {
 	 
     private Connection conn;
@@ -13,25 +13,25 @@ class Signup1 {
     private static final String PASSWORD = "9970q!q!a!a!";
     private static final String URL = "jdbc:mysql://127.0.0.1:3306/java?characterEncoding=UTF-8&serverTimezone=UTC";
   
-    public Signup1() {// connection°´Ã¼¸¦ »ı¼ºÇØ¼­ µğºñ¿¡ ¿¬°áÇØÁÜ
+    public Signup1() {// connectionê°ì²´ë¥¼ ìƒì„±í•´ì„œ ë””ë¹„ì— ì—°ê²°í•´ì¤Œ
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
  
             conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
-//          System.out.println("¿¬°á¼º°ø");
+//          System.out.println("ì—°ê²°ì„±ê³µ");
  
         } catch (ClassNotFoundException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            System.out.println("Å¬·¡½º ÀûÀç ½ÇÆĞ!!");
+            System.out.println("í´ë˜ìŠ¤ ì ì¬ ì‹¤íŒ¨!!");
         } catch (SQLException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            System.out.println("¿¬°á ½ÇÆĞ!!");
+            System.out.println("ì—°ê²° ì‹¤íŒ¨!!");
         }
     }
     
-    //ÀÔ·ÂµÈ È¸¿øÁ¤º¸¸¦ DB¿¡ ÀúÀå
+    //ì…ë ¥ëœ íšŒì›ì •ë³´ë¥¼ DBì— ì €ì¥
     public void insertProfile() {
     	Signup inforprofile = new Signup();
     	inforprofile.setName();
@@ -64,7 +64,7 @@ class Signup1 {
     }
 }
 
-//signup Å¬·¡½º
+//signup í´ë˜ìŠ¤
 public class Signup {
 	private String name;
 	private String ID;
@@ -74,7 +74,7 @@ public class Signup {
 	
 	Scanner scan = new Scanner(System.in);
 
-	//»ı¼ºÀÚ¸Ş¼­µå
+	//ìƒì„±ìë©”ì„œë“œ
 	public Signup(String name, String iD, String PW, String pnum, String email) {
 		super();
 		this.name = name;
@@ -93,7 +93,7 @@ public class Signup {
 		this.name = name;
 	}
 	public void setName() {
-		System.out.print("ÀÌ¸§ : ");
+		System.out.print("ì´ë¦„ : ");
 		name = scan.next();
 	}
 	public String getID() {
@@ -112,20 +112,20 @@ public class Signup {
 	public void setPW(String pW) {
 		PW = pW;
 	}
-	//ºñ¹Ğ¹øÈ£ ÀÌÁßÈ®ÀÎ
+	//ë¹„ë°€ë²ˆí˜¸ ì´ì¤‘í™•ì¸
 	public void setPW() {
 		String confirmPW1, confirmPW2;
 		
-		System.out.print("ºñ¹Ğ¹øÈ£ ÀÔ·Â : ");
+		System.out.print("ë¹„ë°€ë²ˆí˜¸ ì…ë ¥ : ");
 		confirmPW1 = scan.next();
-		System.out.print("ºñ¹Ğ¹øÈ£ È®ÀÎ : ");
+		System.out.print("ë¹„ë°€ë²ˆí˜¸ í™•ì¸ : ");
 		confirmPW2 = scan.next();
 		
 		if(confirmPW1.equals(confirmPW2)) {
 			this.PW = confirmPW1;
-	        System.out.println("<ÀÏÄ¡>");
+	        System.out.println("<ì¼ì¹˜>");
 		}else {
-	        System.out.println("<ºÒÀÏÄ¡>");
+	        System.out.println("<ë¶ˆì¼ì¹˜>");
 			setPW();
 		}
 	}
@@ -136,7 +136,7 @@ public class Signup {
 		Pnum = pnum;
 	}
 	public void setPnum() {
-		System.out.print("ÀüÈ­¹øÈ£(***-****-****) : ");
+		System.out.print("ì „í™”ë²ˆí˜¸(***-****-****) : ");
 		Pnum = scan.next();
 	}
 	public String getEmail() {
@@ -146,42 +146,42 @@ public class Signup {
 		Email = email;
 	}
 	public void setEmail() {
-		System.out.print("ÀÌ¸ŞÀÏ : ");
+		System.out.print("ì´ë©”ì¼ : ");
 		Email = scan.next();
 	}
 	
-	//¹øÈ£¼±ÅÃ
+	//ë²ˆí˜¸ì„ íƒ
 	public void choosenum() {
 		int choosenum;
 
-		System.out.print("¹øÈ£ : ");
+		System.out.print("ë²ˆí˜¸ : ");
 		choosenum = scan.nextInt();
 		
 		switch(choosenum) {
-	    case 1 : //memberºÒ·¯¿À±â
+	    case 1 : //memberë¶ˆëŸ¬ì˜¤ê¸°
 	    	member m1 = new member();
 	    	m1.callMember();
 	    	break;
-	    case 2 : //Àü(Ã³À½)À¸·Î µ¹¾Æ°¡±â
+	    case 2 : //ì „(ì²˜ìŒ)ìœ¼ë¡œ ëŒì•„ê°€ê¸°
 	    	Pcroom pc1 = new Pcroom();
 	    	System.out.println("");
 	    	pc1.main(null);  
 	    	break;
-	    default : //1,2¸¦ Á¦¿ÜÇÑ ´Ù¸¥¹øÈ£°¡ ¼±ÅÃµÇ¾úÀ» ¶§ ½ÇÇà
-	    	System.out.println("´Ù½ÃÀÔ·ÂÇØÁÖ¼¼¿ä. \n");
+	    default : //1,2ë¥¼ ì œì™¸í•œ ë‹¤ë¥¸ë²ˆí˜¸ê°€ ì„ íƒë˜ì—ˆì„ ë•Œ ì‹¤í–‰
+	    	System.out.println("ë‹¤ì‹œì…ë ¥í•´ì£¼ì„¸ìš”. \n");
 	    	choosenum(); 
 	    	break;
 		}
 	}
 	
-	//SignupÀÇ ±â´ÉÀ» ´ãÀº Å¬·¡½º
+	//Signupì˜ ê¸°ëŠ¥ì„ ë‹´ì€ í´ë˜ìŠ¤
 	public void callSignup() {
 	    Signup1 s1 = new Signup1();
 	    Scanner scan = new Scanner(System.in);
 	    
 	    System.out.println("---------------------------------------------");
-	    System.out.println("<È¸¿ø°¡ÀÔ>");
-	    System.out.println("* 1.È®ÀÎ		2.Ãë¼Ò");
+	    System.out.println("<íšŒì›ê°€ì…>");
+	    System.out.println("* 1.í™•ì¸		2.ì·¨ì†Œ");
 	   
 	    s1.insertProfile();
 	    choosenum(); 
